@@ -20,6 +20,9 @@ const swaggerDocument = YAML.load('api-docs/openapi.yaml');
 
 const app = express();
 
+app.set('trust proxy', 1);
+
+
 // Security Middleware
 app.use(helmet());
 app.use(cors());
@@ -32,6 +35,8 @@ app.use(
     windowMs: config.rateLimitEach,
     max: config.rateLimitMax,
     message: 'Rate limit exceeded. Please try again later.',
+    // ADD THIS — rate limit per real user IP, not per server IP
+    keyGenerator: (req) => req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.ip,
     handler: (req, res, next, option) => {
       next(new AppError(option.message, 429));
     },

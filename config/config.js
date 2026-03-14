@@ -14,7 +14,7 @@ module.exports = config = {
    * @description max number of requests
    * @default 100
    */
-  rateLimitMax: toNumber(process.env.RATE_LIMIT_MAX, 100),
+  rateLimitMax: toNumber(process.env.RATE_LIMIT_MAX, 10000),
 
   /** @type {number}
    * @description time between requests
@@ -28,7 +28,7 @@ module.exports = config = {
    * @default 5 seconds
    * @example 5 * 1000 // 5 seconds
    */
-  cacheEach: toNumber(process.env.CACHE_EACH, 5),
+  cacheEach: toNumber(process.env.CACHE_EACH, 60000),
 
   /** @type {number}
    * @description timeout for fetch requests
